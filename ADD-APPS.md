@@ -1,148 +1,102 @@
 # Adding apps
 
-Edit **`data/user/registry.json`** (copy from `registry.example.json`) and optionally **`data/user/categories.json`**.
+Content lives under `bank/` and `init` reads it. There is no installer script to
+edit any more. The full field list is in `init`'s
+[TECHNICAL.md](https://github.com/4ngel2769/init/blob/master/TECHNICAL.md).
 
-Validate: `./install.sh --validate-user`
+## Catalog entries
 
----
-
-## 1. Package managers
-
-Use a **simple-name** (your label). Map it to the real package name per distro family.
+Add the app to `bank/catalog/thirdparty.json`:
 
 ```json
-"my-app": {
-  "ubuntu": { "manager": "apt", "package": "real-package-name" },
-  "debian": { "manager": "apt", "package": "real-package-name" },
-  "fedora": { "manager": "dnf", "package": "real-package-name" },
-  "arch":   { "manager": "pacman", "package": "real-package-name" }
+{
+  "apps": [
+    {
+      "id": "eza",
+      "name": "eza",
+      "desc": "modern ls replacement",
+      "category": "util",
+      "url": "https://github.com/eza-community/eza",
+      "install": {
+        "type": "release",
+        "repo": "eza-community/eza",
+        "asset_amd64": "eza_x86_64-unknown-linux-gnu.tar.gz",
+        "asset_arm64": "eza_aarch64-unknown-linux-gnu.tar.gz",
+        "binary": "eza",
+        "dest": "~/.local/bin"
+      }
+    }
+  ]
 }
 ```
 
-AUR on Arch: `"manager": "aur", "package": "package-name"`
+`category` is one of `web`, `comms`, `dev`, `ai`, `editor`, `media`, `gaming`,
+`security`, `osint` or `util`.
 
-Third-party repos: add `"source": "brave"` or `"component": "multiverse"` when needed (same as base registry).
-
-**Flatpak** (Flathub):
+Use a package instead of an upstream release when the distro already ships it:
 
 ```json
-"my-flatpak-app": {
-  "debian": { "manager": "flatpak", "package": "com.example.App" },
-  "ubuntu": { "manager": "flatpak", "package": "com.example.App" },
-  "fedora": { "manager": "flatpak", "package": "com.example.App" }
-}
-```
-
-`package` is the Flathub app ID. Flathub is added automatically if missing.
-
----
-
-## 2. GitHub apps
-
-Use `"*"` when the install is the same on every distro.
-
-**Release binary**
-```json
-"eza": {
-  "*": {
-    "manager": "github",
-    "repo": "eza-community/eza",
-    "method": "release",
-    "asset_pattern": "eza_.*_linux.tar.gz",
-    "bin": "eza",
-    "install_dir": "~/.local/bin"
+{
+  "id": "btop",
+  "name": "btop",
+  "category": "util",
+  "install": { "type": "pm" },
+  "by_pm": {
+    "pacman": { "type": "pm", "package": "btop" },
+    "apt": { "type": "pm", "package": "btop" },
+    "dnf": { "type": "pm", "package": "btop" }
   }
 }
 ```
 
-**Install script from repo**
+`by_distro` works the same way and wins over `by_pm`, which wins over
+`install`. A method of `{"type": "aur", "package": "name"}` installs from the
+AUR on Arch only.
+
+Restrict an app to some machine kinds with `platforms` (`server`, `desktop`,
+`laptop`). An empty list means everywhere.
+
+Arch-only packages belong in `bank/catalog/arco.json`. They are imported in
+bulk and only offered on Arch-based systems.
+
+## Presets
+
+A preset is one JSON file in `bank/presets/`, named after its `id`:
+
 ```json
-"fastfetch": {
-  "*": {
-    "manager": "github",
-    "repo": "fastfetch-cli/fastfetch",
-    "method": "script",
-    "script_path": "install.sh",
-    "ref": "main"
-  }
+{
+  "id": "desktop-dev",
+  "name": "Desktop development",
+  "desc": "Editors, terminals and the usual build tools.",
+  "platforms": ["desktop", "laptop"],
+  "shell": "zsh",
+  "prompt": "powerlevel10k",
+  "session": "gnome",
+  "native": ["git", "neovim"],
+  "thirdparty": ["ripgrep", "lazygit"]
 }
 ```
 
-**Build from source**
-```json
-"my-tool": {
-  "*": {
-    "manager": "github",
-    "repo": "owner/my-tool",
-    "method": "build",
-    "ref": "main",
-    "clone_dir": "~/.cache/os-configs/build/my-tool",
-    "build_cmd": "make && make install PREFIX=$HOME/.local",
-    "build_packages": ["git", "build-essential"]
-  }
-}
+Presets only preselect. Anything the catalog cannot resolve on the current
+machine is skipped, and the user can change every choice afterwards.
+
+## Session and dotfiles
+
+- `bank/session/session.json`: desktops, window managers and display managers,
+  with the package name per distro, family or package manager.
+- `bank/dotfiles/`: layered files. `shared/` applies everywhere,
+  `shell/<shell>/<prompt>/`, `session/<desktop>/`, `platform/<kind>/` and
+  `extra/<name>/` apply when selected. Later layers win, and existing files are
+  backed up before being linked.
+
+## Validate and publish
+
+From a checkout of `init` next to this repository:
+
+```bash
+go run ./cmd/banktool lint -dir ../os-configs/bank
+go run ./cmd/banktool pack -dir ../os-configs/bank -version bank-2026.12.0
 ```
 
-`build_packages` = native package names for your distro’s package manager (not simple-names).
-
----
-
-## 3. Homebrew (optional)
-
-Only runs if `brew` is on PATH — unless you set `"ensure_tool": true` to install Homebrew first.
-
-```json
-"ripgrep-brew": {
-  "*": {
-    "manager": "brew",
-    "package": "ripgrep",
-    "optional": true
-  }
-}
-```
-
-| Field | Meaning |
-|-------|---------|
-| `"optional": true` | Skip quietly if `brew` is missing |
-| `"ensure_tool": true` | Install Homebrew, then install the formula |
-
----
-
-## 4. Bun / Bunx
-
-**Global Bun package** (`bun install -g`):
-```json
-"my-bun-cli": {
-  "*": {
-    "manager": "bun",
-    "package": "some-npm-package",
-    "optional": true,
-    "ensure_tool": true
-  }
-}
-```
-
-**Run via Bunx** (one-shot; good for installers):
-```json
-"my-bunx-tool": {
-  "*": {
-    "manager": "bunx",
-    "package": "some-cli-package",
-    "optional": true
-  }
-}
-```
-
-Same `optional` / `ensure_tool` rules as Homebrew.
-
----
-
-## 5. Show in Custom menu
-
-Add the simple-name to **`data/user/categories.json`** under the right native category (`browsers`, `communication`, `creator`, …), or run **`scripts/import-arco-catalog.py`** after updating `arco-resolver/` to regenerate the Arco catalog.
-
-Arco-derived apps live in **`data/catalog/`** (merged automatically). Cross-distro extras (Chrome, Signal, CAD, …) are in **`data/catalog/extras.json`** and are merged into the same native categories via **`data/catalog/categories-extras.json`**.
-
-Put **GitHub / AppImage / script-only** apps in the **`custom-installers`** category (or your own user category). Everything with a normal package manager entry belongs in the matching native category.
-
-Apps only appear in the picker when they have a registry entry **for your distro** and match your **platform** (server / desktop / laptop). Gaming-only tools also require a gaming-capable GPU.
+`pack` rewrites `bank.json` and produces `dist/bank.tar.gz` plus its checksum.
+Attach both to a release tagged with the same version.
