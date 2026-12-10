@@ -4,105 +4,66 @@
 
 # os-configs
 
-**Post-install setup for Linux**
-
-Run one command on a booted system. Select a preset or choose your own apps, session, shell, and dotfiles. The installer does not change disks, bootloaders, or live media.
-
-Supports Arch, Debian, Ubuntu, Fedora, and common derivatives. Targets server, desktop, and laptop.
-
-[Quick start](#quick-start) · [Options](#options) · [Flow](#flow) · [Customization](#customization) · [Testing](#testing) · [Scope](#scope)
+**The content bank for [init](https://github.com/4ngel2769/init)**
 
 </div>
 
 ---
 
-<div align="center">
+This repository no longer installs anything by itself. It holds the content that
+`init` reads: catalogs, presets, session data and dotfiles. `init` makes the
+decisions and runs the installs.
 
-![Six-step installer flow](docs/flow.png)
-
-</div>
-
-## Quick start
+The old entry point still works and now just fetches `init`:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/4ngel2769/os-configs/main/bootstrap.sh)
 ```
 
-Run as a normal user with `sudo`. Do not run as root. Over SSH, use `ssh -t` to open the picker.
+`install.sh` prints the same command, and `setup.sh` remains an alias for
+`bootstrap.sh`. Old flags are mapped where `init` has an equivalent, and named
+when it does not.
 
-Bootstrap clones the repo to `~/.os-configs`, checks dependencies, then starts `install.sh`. A local clone works with `./install.sh`. The `setup.sh` alias delegates to `bootstrap.sh` for older links.
+## Bank layout
 
-The bundled Go picker renders every menu page. Gum is optional. Bootstrap verifies the `jq` binary with the upstream SHA-256 list. Set `OS_CONFIGS_SKIP_CHECKSUM=1` to skip that check.
+Everything `init` consumes lives under `bank/`:
 
-## Options
-
-| Flag | Effect |
-|------|--------|
-| `--auto` | Non-interactive run. Keeps detected platform and selects the first preset. |
-| `--dry-run` | Runs the full flow and prints the plan. Makes no system changes. |
-| `--ask-de-wm` | Prompts for DE/WM and display manager even in a preset. |
-| `--skip-dotfiles` | Skips dotfile backup and deploy. |
-| `--skip-postlogin` | Skips the one-shot post-login service. |
-| `--skip-reboot` | Skips the reboot prompt. |
-| `--validate-user` | Validates `data/user/registry.json` and exits. |
-| `--help` | Prints usage. |
-
-```bash
-wget -qO- https://raw.githubusercontent.com/4ngel2769/os-configs/main/bootstrap.sh | bash -s -- --dry-run
+```text
+bank/
+  bank.json                          manifest: sha256 for every file
+  catalog/arco.json                  Arch-only packages
+  presets/*.json                     whole-machine choices
+  session/session.json               desktops, window managers, display managers
+  dotfiles/
+    shared/                          every machine
+    shell/<shell>/<prompt>/           shell and prompt framework
+    session/<desktop>/               desktop environment or window manager
+    platform/<server|desktop|laptop>/
+    extra/<name>/                    optional profile, e.g. fedora-workstation
 ```
 
-| Variable | Purpose |
-|----------|---------|
-| `OS_CONFIGS_REPO` | Clone URL. Default: this repository. |
-| `OS_CONFIGS_DIR` | Clone path. Default: `~/.os-configs`. |
-| `OS_CONFIGS_REF` | Branch or tag. Default: `main`. |
-| `OS_CONFIGS_ASK_DE_WM` | Set to `1` for the effect of `--ask-de-wm`. |
-| `OS_CONFIGS_FORCE_PLATFORM` | Override detection. Values: `server`, `desktop`, `laptop`. |
-| `OS_CONFIGS_SKIP_CHECKSUM` | Set to `1` to skip SHA-256 verification. |
+Later dotfile layers win. A bank is an overlay: embedded content stays
+authoritative for anything the bank does not define.
 
-## Flow
+The content root is `bank/` rather than the repository root so the manifest
+hashes only content, never `.git`, docs or the retired scripts.
 
-The installer runs six steps. Each step uses one picker page with the same header, step counter, and Back/Continue footer.
+## Publishing a bank
 
-1. **Platform.** Keep the detected platform or select server, desktop, or laptop.
-2. **Preset.** Select a curated bundle or Custom.
-3. **Software.** In Custom mode, select apps by category. An optional second catalog follows.
-4. **Session.** Select the DE or WM and the display manager.
-5. **Shell.** Select zsh, bash, or fish. An optional profile adds a theme and plugins.
-6. **Confirm.** Review the package list, then install.
-
-After step six, the installer writes a summary, applies the shell, deploys dotfiles, schedules the post-login prompt, and offers a reboot. Dotfile conflicts move to `~/.os-configs-backup/<timestamp>/` before Stow runs.
-
-Presets cover server (minimal, clean, everything) and desktop or laptop (minimal, workstation, creator, gaming when the GPU qualifies). Custom mode is always available.
-
-Read [docs/flow.md](docs/flow.md) for the page list, picker modes, and key map.
-
-## Customization
-
-Add apps or override packages in [ADD-APPS.md](ADD-APPS.md). Per-machine overlays live in `data/user/`. Validate overlays with `./install.sh --validate-user`.
-
-Change page strings and theme colors in `data/tui.json`.
-
-## Testing
+From a checkout of `init` next to this repository:
 
 ```bash
-bash test/smoke.sh
-./test/run-in-container.sh ubuntu
+go run ./cmd/banktool pack -dir ../os-configs/bank -version bank-2026.12.0
 ```
 
-`smoke.sh` checks shell syntax, JSON, registry entries for all four families, preset references, entrypoint help, detection, and picker binaries. `run-in-container.sh` validates presets and runs a dry install in a distro container.
+That writes `bank.json` and a reproducible `dist/bank.tar.gz` plus its
+`.sha256`. Attach both to the `bank-2026.12.0` release. `banktool lint -dir
+bank` validates the content first.
+
+`init` pins the bank version per machine, so a new release changes nothing
+until the user asks for it.
 
 ## Scope
 
-The OS must be installed and bootable before you run this tool.
-
-The installer does not do the following:
-
-- Partition disks or plan mounts.
-- Install or repair a bootloader.
-- Build live USB media or installer ISOs.
-- Replace Calamares, Anaconda, Ubiquity, or archinstall.
-- Image machines or fleets. `--auto` repeats one profile; it does not image hosts.
-- Manage dual-boot or Windows boot entries.
-
-A future custom ISO could run a normal distro installer and launch os-configs on first boot. ISO composition and live-session work are separate tasks.
+Content only: no disk, bootloader or live-media changes, and no shell logic.
+Anything that needs `if`, `for` or `sudo` belongs in `init`.

@@ -1,0 +1,13 @@
+{
+  "sessions": [
+    { "id": "gnome", "label": "GNOME", "type": "de", "default_dm": "gdm", "dotfiles": "gnome" },
+    { "id": "kde", "label": "KDE Plasma", "type": "de", "default_dm": "sddm", "dotfiles": "kde" },
+    { "id": "hyprland", "label": "Hyprland", "type": "wm", "default_dm": "sddm", "dotfiles": "hyprland" },
+    { "id": "i3", "label": "i3", "type": "wm", "default_dm": "lightdm", "dotfiles": "i3" }
+  ],
+  "managers": [
+    { "id": "gdm", "label": "GDM" },
+    { "id": "sddm", "label": "SDDM" },
+    { "id": "lightdm", "label": "LightDM" }
+  ]
+}

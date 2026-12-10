@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "name": "official",
+  "version": "bank-2026.12.0",
+  "created": "2026-12-10T14:40:10Z",
+  "files": {
+    "catalog/arco.json": {
+      "sha256": "d6d9e6c4508f2cff898fc3a78af5fc516e9fe48ae0c16706d516b1cf5b40214d",
+      "size": 387498
+    },
+    "dotfiles/extra/fedora-workstation/ghostty/.config/ghostty/config": {
+      "sha256": "637de32c26a27a3f3ef4611fb383deb3dc05ddccbb74f01628a81b2f7b3f5109",
+      "size": 360
+    },
+    "dotfiles/extra/fedora-workstation/zsh/.zshrc": {
+      "sha256": "4ecd6b55cdc5649096fb1f154a2ae30ababad7f27a9af4e581ae98ce67a6fbd2",
+      "size": 2251
+    },
+    "dotfiles/session/gnome/.gitkeep": {
+      "sha256": "9803952f0049308376f9930cb9bde34f2b3add419aa4f0dd2fc5ebf71b5c9dfa",
+      "size": 81
+    },
+    "dotfiles/shared/git/.gitconfig": {
+      "sha256": "804f039b07ab822e1c28ff4fc46f34ef85174d5f1ac0da88233878d45c8e4f79",
+      "size": 1253
+    },
+    "dotfiles/shared/zsh/.zshenv": {
+      "sha256": "291e3e146a3ab56c6bd99f85db7386641c31d661bd39edaf005ed14d549b8d67",
+      "size": 934
+    },
+    "dotfiles/shared/zsh/.zshrc": {
+      "sha256": "68adc0c41f480e2109b9cdef941e2e20d30d55c46fef4ae503888c8f81564369",
+      "size": 3485
+    },
+    "dotfiles/shell/bash/bash-it/.bashrc": {
+      "sha256": "c4bb81aee4ceb58c55664d8c3e0cdf313ca0b5f70f63b3348ca0a10990a1f46d",
+      "size": 399
+    },
+    "dotfiles/shell/bash/minimal/.bashrc": {
+      "sha256": "bfcd0faa006ae945bb5644ee93f6cf358970e0a0c9b4f89d8f7fff828fd728cc",
+      "size": 482
+    },
+    "dotfiles/shell/fish/bobthefish/.config/fish/config.fish": {
+      "sha256": "961c35a97404f6644a1ce096734ac0ea1fde5e0a460463897c235dcd07c0b807",
+      "size": 353
+    },
+    "dotfiles/shell/fish/oh-my-fish/.config/fish/config.fish": {
+      "sha256": "5914a181c511f14be87b7e93ece8e1dac6167ad23b9762f38c76c570365c9370",
+      "size": 495
+    },
+    "dotfiles/shell/fish/tide/.config/fish/config.fish": {
+      "sha256": "44c3e755cf484cbced1a388a8517bd3552bb3db265491b0627eed6445fa73b7d",
+      "size": 369
+    },
+    "dotfiles/shell/zsh/oh-my-zsh/.zshrc": {
+      "sha256": "a6398696723e2e41c133809984a06930e17a1ad588a47ad0b7c657e82f13766a",
+      "size": 830
+    },
+    "dotfiles/shell/zsh/powerlevel10k/.zshrc": {
+      "sha256": "e475921ca730fc507f56df0be2fe7953d0d6c12536148d97df41aac5afa6b773",
+      "size": 590
+    },
+    "dotfiles/shell/zsh/spaceship/.zshrc": {
+      "sha256": "94eb60d5beeeab77a48cc3400f448c87e5264e099de2e323d2e714f505152217",
+      "size": 546
+    },
+    "presets/arch-full.json": {
+      "sha256": "3e06ba5b00070bf9c929055b796e90d0d1f73aabd55a74045625a1afa6a2ba06",
+      "size": 1906
+    },
+    "presets/desktop-creator.json": {
+      "sha256": "01b3575eb0d2d35d62258c8d9e8594fe27019be49b71bb4867b5e3a5f3e80ff5",
+      "size": 1045
+    },
+    "presets/desktop-dev.json": {
+      "sha256": "9cb4164739b0e21649ea36fa0c6828ad47ea0a249f1e167f01804a7d0f99ab33",
+      "size": 1233
+    },
+    "presets/desktop-gaming.json": {
+      "sha256": "7038d687546140a767bb5d507965a8ac49ffdb533d270548e5ba216849e215aa",
+      "size": 843
+    },
+    "presets/security-osint.json": {
+      "sha256": "cda1dcf9d8512eadd8ca80bc35d5eb67d6773239d6198b49dc21b7d7c9de4957",
+      "size": 1029
+    },
+    "presets/server-everything.json": {
+      "sha256": "ec59e105b74b8cb47aa7c8887385ad772bc5b479a8a63488d0f8fd7bd3ec4c44",
+      "size": 989
+    },
+    "presets/server-minimal.json": {
+      "sha256": "655c980e8afd0fca8921e54589d6a06573a8ebd019bb23ab0863116cee145e1a",
+      "size": 766
+    },
+    "session/session.json": {
+      "sha256": "3bc350dbfba61d81acacd8e0ccbc4bebd9223edacf7eaec6d681a1de5b0f929b",
+      "size": 559
+    }
+  },
+  "counts": {
+    "arch_extra": 592,
+    "display_managers": 3,
+    "native": 14,
+    "presets": 7,
+    "sessions": 4,
+    "third_party": 71
+  }
+}

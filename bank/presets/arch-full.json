@@ -1,0 +1,64 @@
+{
+    "id":  "arch-full",
+    "name":  "Arch full",
+    "desc":  "The everything setup on Arch-based distributions, including the Arco toolbox.",
+    "families":  [
+                     "arch"
+                 ],
+    "shell":  "zsh",
+    "prompt":  "oh-my-zsh",
+    "session":  "hyprland",
+    "dotfiles":  [
+                     "git",
+                     "zsh"
+                 ],
+    "native":  [
+                   "firefox",
+                   "git",
+                   "neovim",
+                   "keepassxc",
+                   "steam",
+                   "vlc",
+                   "mpv",
+                   "obs-studio",
+                   "ffmpeg",
+                   "htop",
+                   "ncdu",
+                   "fastfetch"
+               ],
+    "thirdparty":  [
+                       "brave",
+                       "vscode",
+                       "zed",
+                       "opencode-desktop",
+                       "claude-code",
+                       "ripgrep",
+                       "fd",
+                       "fzf",
+                       "bat",
+                       "zoxide",
+                       "yazi",
+                       "lazygit",
+                       "zellij",
+                       "bun",
+                       "nvm",
+                       "yt-dlp",
+                       "spotify-tui",
+                       "chess-tui",
+                       "user-scanner",
+                       "duf",
+                       "netwatch"
+                   ],
+    "arco":  [
+                 "flameshot",
+                 "variety",
+                 "plank",
+                 "qemu-full",
+                 "virtualbox",
+                 "torbrowser-launcher",
+                 "bitwarden",
+                 "font-manager",
+                 "galculator",
+                 "gpick"
+             ]
+}

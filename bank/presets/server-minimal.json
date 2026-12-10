@@ -1,0 +1,27 @@
+{
+    "id":  "server-minimal",
+    "name":  "Server minimal",
+    "desc":  "A quiet machine: git, the modern CLI tools and one AI agent.",
+    "platforms":  [
+                      "server"
+                  ],
+    "shell":  "bash",
+    "prompt":  "",
+    "native":  [
+                   "git",
+                   "htop",
+                   "ncdu",
+                   "fastfetch"
+               ],
+    "thirdparty":  [
+                       "ripgrep",
+                       "fd",
+                       "fzf",
+                       "bat",
+                       "zoxide",
+                       "yazi",
+                       "lazygit",
+                       "opencode-cli",
+                       "claude-code"
+                   ]
+}

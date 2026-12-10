@@ -1,0 +1,36 @@
+{
+    "id":  "desktop-creator",
+    "name":  "Desktop creator",
+    "desc":  "Media work first: editing, recording and listening, with a calm shell.",
+    "platforms":  [
+                      "desktop",
+                      "laptop"
+                  ],
+    "shell":  "fish",
+    "prompt":  "",
+    "session":  "gnome",
+    "dotfiles":  [
+                     "git",
+                     "fish"
+                 ],
+    "native":  [
+                   "firefox",
+                   "ffmpeg",
+                   "mpv",
+                   "obs-studio",
+                   "vlc",
+                   "keepassxc"
+               ],
+    "thirdparty":  [
+                       "brave",
+                       "yt-dlp",
+                       "myx",
+                       "px7-radio",
+                       "spotify-tui",
+                       "ytm-player",
+                       "sublime-text",
+                       "yazi",
+                       "ripgrep",
+                       "fd"
+                   ]
+}

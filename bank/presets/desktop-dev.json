@@ -1,0 +1,42 @@
+{
+    "id":  "desktop-dev",
+    "name":  "Desktop developer",
+    "desc":  "GNOME with zsh, powerlevel10k and the editor and AI tooling I use daily.",
+    "platforms":  [
+                      "desktop",
+                      "laptop"
+                  ],
+    "shell":  "zsh",
+    "prompt":  "oh-my-zsh",
+    "theme":  "dark",
+    "session":  "gnome",
+    "dotfiles":  [
+                     "git",
+                     "zsh"
+                 ],
+    "native":  [
+                   "firefox",
+                   "git",
+                   "neovim",
+                   "keepassxc",
+                   "vlc"
+               ],
+    "thirdparty":  [
+                       "vscode",
+                       "zed",
+                       "brave",
+                       "opencode-desktop",
+                       "claude-code",
+                       "ripgrep",
+                       "fd",
+                       "fzf",
+                       "bat",
+                       "zoxide",
+                       "yazi",
+                       "lazygit",
+                       "starship",
+                       "zellij",
+                       "bun",
+                       "nvm"
+                   ]
+}

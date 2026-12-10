@@ -1,0 +1,30 @@
+{
+    "id":  "desktop-gaming",
+    "name":  "Desktop gaming",
+    "desc":  "Steam, a browser and the small TUI games that live in a terminal.",
+    "platforms":  [
+                      "desktop",
+                      "laptop"
+                  ],
+    "shell":  "bash",
+    "prompt":  "",
+    "session":  "kde",
+    "dotfiles":  [
+                     "git"
+                 ],
+    "native":  [
+                   "steam",
+                   "firefox",
+                   "mpv",
+                   "keepassxc"
+               ],
+    "thirdparty":  [
+                       "brave",
+                       "chess-tui",
+                       "tetro-tui",
+                       "spotify-tui",
+                       "ytm-player",
+                       "yazi",
+                       "btop"
+                   ]
+}

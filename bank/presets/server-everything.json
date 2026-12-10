@@ -1,0 +1,33 @@
+{
+    "id":  "server-everything",
+    "name":  "Server toolbox",
+    "desc":  "Everything useful for administering machines, including disk and network tools.",
+    "platforms":  [
+                      "server"
+                  ],
+    "shell":  "bash",
+    "prompt":  "",
+    "native":  [
+                   "git",
+                   "htop",
+                   "ncdu",
+                   "fastfetch",
+                   "keepassxc"
+               ],
+    "thirdparty":  [
+                       "ripgrep",
+                       "fd",
+                       "fzf",
+                       "bat",
+                       "zoxide",
+                       "yazi",
+                       "lazygit",
+                       "dive",
+                       "duf",
+                       "netwatch",
+                       "usbtree",
+                       "mddog",
+                       "user-scanner",
+                       "opencode-cli"
+                   ]
+}

@@ -1,0 +1,34 @@
+{
+    "id":  "security-osint",
+    "name":  "Security \u0026 OSINT",
+    "desc":  "Username and domain research, hashing, archive inspection and a password vault.",
+    "shell":  "bash",
+    "prompt":  "",
+    "dotfiles":  [
+                     "git",
+                     "bash"
+                 ],
+    "native":  [
+                   "git",
+                   "keepassxc",
+                   "ncdu",
+                   "htop"
+               ],
+    "thirdparty":  [
+                       "user-scanner",
+                       "ghgrab",
+                       "mddog",
+                       "xytz",
+                       "netwatch",
+                       "usbtree",
+                       "dive",
+                       "ripgrep",
+                       "fd",
+                       "fzf",
+                       "sqv",
+                       "glazepkg",
+                       "tuigram",
+                       "tuimessenger",
+                       "opencode-cli"
+                   ]
+}
